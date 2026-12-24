@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A股每日复盘数据看板 · 2026-12-24</title>
+<style>
+  :root{
+    --bg:#070b14;
+    --panel:rgba(18,24,38,.92);
+    --panel2:rgba(12,17,28,.88);
+    --line:rgba(120,150,190,.18);
+    --text:#e8eefc;
+    --muted:#8fa3c4;
+    --up:#ff4d4f;
+    --down:#12b886;
+    --gold:#f5c451;
+    --blue:#4d8dff;
+    --purple:#9b7dff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 20% 0%, #14213a 0, var(--bg) 42%),var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif;}
+  .board{max-width:1480px;margin:0 auto;padding:18px 20px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+  .title{font-size:28px;font-weight:800;letter-spacing:.5px}
+  .subtitle{color:var(--muted);font-size:13px;margin-top:5px}
+  .stamp{padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(77,141,255,.08);color:#bcd0f5;font-size:12px}
+  .index-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:14px}
+  .idx{padding:12px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);position:relative;overflow:hidden}
+  .idx:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--up)}
+  .idx.down:before{background:var(--down)}
+  .idx .name{font-size:12px;color:var(--muted)}
+  .idx .val{font-size:18px;font-weight:800;margin-top:5px}
+  .idx .chg{font-size:13px;font-weight:700;margin-top:3px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:999px}
+  .heatwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .heat-title{font-size:12px;color:var(--muted);margin:2px 0 7px}
+  .heat{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
+  .focus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .mini{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px}
+  .mini .k{font-size:11px;color:var(--muted)}
+  .mini .v{font-size:17px;font-weight:800;margin-top:4px}
+  .mini .s{font-size:11px;color:var(--muted);margin-top:3px}
+  .bars{display:flex;align-items:end;gap:5px;height:112px;padding-top:8px}
+  .barbox{flex:1;text-align:center}
+  .bar{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--up),rgba(255,77,79,.28));min-height:4px}
+  .bar.dn{background:linear-gradient(180deg,var(--down),rgba(18,184,134,.25))}
+  .bar-x{font-size:9px;color:var(--muted);margin-top:4px;transform:scale(.9)}
+  .rings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ringbox{text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 6px}
+  .ring{width:78px;height:78px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%), rgba(255,255,255,.08) 0);position:relative}
+  .ring:after{content:"";position:absolute;inset:9px;background:#101724;border-radius:50%}
+  .ring span{position:relative;z-index:2;font-size:14px;font-weight:800}
+  .ring-label{font-size:11px;color:var(--muted);margin-top:7px}
+  .timeline{position:relative;padding-left:14px}
+  .timeline:before{content:"";position:absolute;left:4px;top:5px;bottom:5px;width:1px;background:var(--line)}
+  .tl{position:relative;margin:8px 0;padding:8px 9px 8px 12px;background:rgba(255,255,255,.03);border-radius:10px}
+  .tl:before{content:"";position:absolute;left:-12px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .tl .time{font-size:11px;color:var(--gold);font-weight:700}
+  .tl .event{font-size:12px;margin-top:3px}
+  .tl .stocks{font-size:11px;color:var(--muted);margin-top:3px}
+  .switch{display:inline-flex;gap:4px;background:rgba(255,255,255,.04);padding:3px;border-radius:999px;border:1px solid var(--line)}
+  .switch button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px 8px;border-radius:999px;cursor:pointer}
+  .switch button.active{background:rgba(77,141,255,.22);color:#dbe8ff}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{padding:6px 5px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+  th{color:var(--muted);font-weight:600}
+  .scroll{max-height:230px;overflow:auto}
+  .rank-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rank-col{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .rank-col h4{margin:0 0 6px;font-size:12px;color:var(--muted)}
+  .rank-item{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+  .spark{height:48px;background:linear-gradient(180deg,rgba(77,141,255,.16),transparent);border-radius:8px;position:relative;overflow:hidden}
+  .spark svg{width:100%;height:100%}
+  .foot{color:var(--muted);font-size:11px;margin-top:12px;line-height:1.6}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}.index-strip{grid-template-columns:repeat(4,1fr)}.heatwrap{grid-template-columns:1fr}.rank-list{grid-template-columns:1fr}}
+  @media(max-width:680px){.index-strip{grid-template-columns:repeat(2,1fr)}.board{padding:12px}.topbar{display:block}.stamp{display:inline-block;margin-top:8px}.rings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="topbar">
+    <div>
+      <div class="title">A股每日复盘数据看板</div>
+      <div class="subtitle">2026-12-24 周四 · 盘后收官版 · 深色红涨绿跌 · 缩量修复与机器人主线</div>
+    </div>
+    <div class="stamp">数据口径：行情/指数取收盘；两融截至12月23日T+1；涨停跌停按全市场含ST常用口径</div>
+  </div>
+
+  <section class="index-strip">
+    <div class="idx up"><div class="name">上证指数</div><div class="val">3583.72</div><div class="chg up">+0.14%</div></div>
+    <div class="idx up"><div class="name">深证成指</div><div class="val">10478.06</div><div class="chg up">+0.39%</div></div>
+    <div class="idx up"><div class="name">创业板指</div><div class="val">2238.04</div><div class="chg up">+0.48%</div></div>
+    <div class="idx up"><div class="name">科创50</div><div class="val">1263.06</div><div class="chg up">+1.35%</div></div>
+    <div class="idx up"><div class="name">中证A500</div><div class="val">4726.73</div><div class="chg up">+0.13%</div></div>
+    <div class="idx up"><div class="name">中证500</div><div class="val">6411.65</div><div class="chg up">+0.55%</div></div>
+    <div class="idx up"><div class="name">中证1000</div><div class="val">6064.37</div><div class="chg up">+1.17%</div></div>
+    <div class="idx up"><div class="name">中证2000</div><div class="val">2570.99</div><div class="chg up">+1.05%</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3>板块涨跌热力图 <span class="tag">红涨绿跌 · 概念/行业切换</span></h3>
+      <div style="margin-bottom:8px">
+        <div class="switch" id="heatSwitch">
+          <button class="active" data-type="concept">概念板块</button>
+          <button data-type="industry">行业板块</button>
+        </div>
+      </div>
+      <div class="heatwrap">
+        <div>
+          <div class="heat-title">领涨 TOP10</div>
+          <div class="heat" id="heatUp"></div>
+        </div>
+        <div>
+          <div class="heat-title">领跌 TOP10</div>
+          <div class="heat" id="heatDown"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>今日焦点 <span class="tag">主线与情绪锚</span></h3>
+      <div class="focus-grid">
+        <div class="mini"><div class="k">领涨板块</div><div class="v up">减速器 +4.91%</div><div class="s">电子身份证 +3.61% / 人形机器人 +3.30%</div></div>
+        <div class="mini"><div class="k">领涨个股</div><div class="v up">舜宇精工 +28.32%</div><div class="s">南模生物/恒工精密/翔楼新材 20cm</div></div>
+        <div class="mini"><div class="k">涨停数</div><div class="v up">66 家</div><div class="s">含ST口径；财联社口径62家</div></div>
+        <div class="mini"><div class="k">最高连板</div><div class="v">*ST春兴 5连板</div><div class="s">广东鸿图3连板；海洋王6天4板</div></div>
+        <div class="mini"><div class="k">两市成交</div><div class="v">1.20 万亿</div><div class="s">较上日缩量约1127亿，年内低位</div></div>
+        <div class="mini"><div class="k">当前资金</div><div class="v down">主力净流出 9.98亿</div><div class="s">人形机器人概念净流入92.28亿</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>热点效应 <span class="tag">近5日涨跌停可用样本</span></h3>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">涨停/跌停（12.18–12.24，公开复盘口径）</div>
+      <div class="bars">
+        <div class="barbox"><div class="bar" style="height:57px"></div><div class="bar dn" style="height:24px"></div><div class="bar-x">12/18</div></div>
+        <div class="barbox"><div class="bar" style="height:92px"></div><div class="bar dn" style="height:18px"></div><div class="bar-x">12/21</div></div>
+        <div class="barbox"><div class="bar" style="height:30px"></div><div class="bar dn" style="height:30px"></div><div class="bar-x">12/22</div></div>
+        <div class="barbox"><div class="bar" style="height:35px"></div><div class="bar dn" style="height:38px"></div><div class="bar-x">12/23</div></div>
+        <div class="barbox"><div class="bar" style="height:66px"></div><div class="bar dn" style="height:31px"></div><div class="bar-x">12/24</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;line-height:1.7">
+        今日情绪：<span class="up">修复但未反转</span>。涨停66/跌停31，封板率约73%（财联社口径64%），连板高度断档，资金集中机器人一条线。<br>
+        近10日完整逐日序列当前公开源未齐，图中仅展示可核验的近5日样本，未编造缺失日。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>涨跌分析 <span class="tag">全市场含ST口径</span></h3>
+      <div class="rings">
+        <div class="ringbox">
+          <div class="ring" style="--p:68;--c:var(--up)"><span>68%</span></div>
+          <div class="ring-label">涨停比<br><b class="up">66</b> / 跌停 <b class="down">31</b></div>
+        </div>
+        <div class="ringbox">
+          <div class="ring" style="--p:55;--c:var(--blue)"><span>55%</span></div>
+          <div class="ring-label">涨跌比<br><b class="up">2943</b>涨 / <b class="down">2383</b>跌</div>
+        </div>
+        <div class="ringbox">
+          <div class="ring" style="--p:73;--c:var(--gold)"><span>73%</span></div>
+          <div class="ring-label">封板率<br>涨停66 / 炸板约24</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--muted)">
+        涨停 <b class="up">66</b> 家 · 跌停 <b class="down">31</b> 家；非ST口径涨停62、跌停15。比值按全市场含ST口径计算。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>异动解盘时间轴 <span class="tag">盘中关键节点</span></h3>
+      <div class="timeline">
+        <div class="tl"><div class="time">09:25 集合竞价</div><div class="event">沪指低开0.01%，深成指高开0.41%，创业板高开0.50%；通信设备看多、石油看空</div><div class="stocks">通信收+0.56% / 石油收-1.96%</div></div>
+        <div class="tl"><div class="time">10:47 早盘冲高</div><div class="event">人形机器人+汽车零部件带动，创业板指盘中涨逾1%，全市场上涨家数近3300</div><div class="stocks">绿的谐波涨超10%，宇树科技盘中涨超11%</div></div>
+        <div class="tl"><div class="time">11:30 午间回落</div><div class="event">沪指翻绿跌0.10%，深成指+0.21%，创业板+0.10%，量能开始收缩</div><div class="stocks">防御线（白酒/乳业/海南）反手走弱</div></div>
+        <div class="tl"><div class="time">13:30–14:30 午后切换</div><div class="event">资金从消费防御切向机器人/减速器/工业母机，批量封板</div><div class="stocks">恒工精密、斯菱智驱20cm；双环传动、宁波东力、秦川机床涨停</div></div>
+        <div class="tl"><div class="time">14:45 高标炸板</div><div class="event">粤宏远A 5连后炸板未回封，全场空间锚倒下</div><div class="stocks">粤宏远A 收+9.04%，炸板34次</div></div>
+        <div class="tl"><div class="time">15:00 尾盘</div><div class="event">科创50拉升收+1.35%，九阳股份封死跌停成负向信号</div><div class="stocks">九阳股份跌停；广东鸿图3连板守板</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>板块表现 <span class="tag">今日/3日/5日/10日 切换</span>
+        <span class="switch" id="perfSwitch">
+          <button class="active" data-p="today">今日</button>
+          <button data-p="d3">3日</button>
+          <button data-p="d5">5日</button>
+          <button data-p="d10">10日</button>
+        </span>
+      </h3>
+      <div class="rank-list">
+        <div class="rank-col"><h4 class="up">涨幅前十</h4><div id="perfUp"></div></div>
+        <div class="rank-col"><h4 class="down">跌幅前十</h4><div id="perfDown"></div></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">3/5/10日多周期完整序列需Wind/Choice终端，本看板仅今日为实盘收盘值；多周期按钮为占位框架，未编造历史涨跌幅。</div>
+    </div>
+
+    <div class="card">
+      <h3>个股表现 <span class="tag">涨幅榜 + 大单净量</span></h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>名称</th><th>现价</th><th>涨幅</th><th>换手%</th><th>大单净量</th></tr></thead>
+          <tbody>
+            <tr><td>舜宇精工</td><td>17.40</td><td class="up">+28.32%</td><td>27.16</td><td>—</td></tr>
+            <tr><td>南模生物</td><td>47.56</td><td class="up">+20.01%</td><td>—</td><td>—</td></tr>
+            <tr><td>恒工精密</td><td>88.20</td><td class="up">+20.00%</td><td>—</td><td>—</td></tr>
+            <tr><td>翔楼新材</td><td>36.42</td><td class="up">+20.00%</td><td>—</td><td>—</td></tr>
+            <tr><td>斯菱智驱</td><td>138.92</td><td class="up">+20.00%</td><td>—</td><td>—</td></tr>
+            <tr><td>正强股份</td><td>32.36</td><td class="up">+19.99%</td><td>—</td><td>—</td></tr>
+            <tr><td>恒锋工具</td><td>—</td><td class="up">+19.15%</td><td>—</td><td>—</td></tr>
+            <tr><td>震裕科技</td><td>—</td><td class="up">+17.88%</td><td>—</td><td>—</td></tr>
+            <tr><td>云天励飞</td><td>56.49</td><td class="up">+17.79%</td><td>—</td><td>—</td></tr>
+            <tr><td>华曙高科</td><td>65.82</td><td class="up">+17.68%</td><td>—</td><td>—</td></tr>
+            <tr><td>光洋股份</td><td>29.52</td><td class="up">+9.99%</td><td>—</td><td class="up">+2.38</td></tr>
+            <tr><td>宁波东力</td><td>25.53</td><td class="up">+10.00%</td><td>—</td><td class="up">+2.93</td></tr>
+            <tr><td>雷赛智能</td><td>62.47</td><td class="up">+10.00%</td><td>—</td><td class="up">+2.43</td></tr>
+            <tr><td>奋达科技</td><td>5.41</td><td class="up">+9.96%</td><td>—</td><td class="up">+3.85</td></tr>
+            <tr><td>东方海洋</td><td>7.61</td><td class="up">+9.97%</td><td>43.01</td><td class="down">-2.33</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">大单净量取同花顺DDE口径盘中值；换手率取数据宝高换手榜，未披露留“—”。</div>
+    </div>
+
+    <div class="card">
+      <h3>近30交易日行业轮动表 <span class="tag">今日强弱快照</span></h3>
+      <div class="rank-list">
+        <div class="rank-col"><h4 class="up">今日领涨行业（申万一级）</h4>
+          <div class="rank-item"><span>机械设备</span><b class="up">+2.42%</b></div>
+          <div class="rank-item"><span>汽车</span><b class="up">+2.26%</b></div>
+          <div class="rank-item"><span>计算机</span><b class="up">+1.61%</b></div>
+          <div class="rank-item"><span>电子</span><b class="up">+1.11%</b></div>
+          <div class="rank-item"><span>医药生物</span><b class="up">+0.52%</b></div>
+          <div class="rank-item"><span>传媒</span><b class="up">+0.42%</b></div>
+          <div class="rank-item"><span>通信</span><b class="up">+0.33%</b></div>
+          <div class="rank-item"><span>轻工制造</span><b class="up">+0.13%</b></div>
+        </div>
+        <div class="rank-col"><h4 class="down">今日领跌行业（申万一级）</h4>
+          <div class="rank-item"><span>煤炭</span><b class="down">-1.65%</b></div>
+          <div class="rank-item"><span>综合</span><b class="down">-1.48%</b></div>
+          <div class="rank-item"><span>石油石化</span><b class="down">-1.43%</b></div>
+          <div class="rank-item"><span>商贸零售</span><b class="down">-0.92%</b></div>
+          <div class="rank-item"><span>农林牧渔</span><b class="down">-0.80%</b></div>
+          <div class="rank-item"><span>食品饮料</span><b class="down">-0.74%</b></div>
+          <div class="rank-item"><span>社会服务</span><b class="down">-0.73%</b></div>
+          <div class="rank-item"><span>建筑材料</span><b class="down">-0.64%</b></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">近30日逐日行业轮动矩阵需终端导出，本卡仅落今日申万一级强弱；历史轮动未编造。</div>
+    </div>
+
+    <div class="card">
+      <h3>近10日两融余额趋势 <span class="tag">截至12/23 T+1 · 单位亿元</span></h3>
+      <div class="spark">
+        <svg viewBox="0 0 600 48" preserveAspectRatio="none">
+          <polyline fill="none" stroke="#4d8dff" stroke-width="2"
+            points="0,18 66,14 133,15 199,16 266,13 333,19 399,15 466,22 533,30 600,34"></polyline>
+          <polygon fill="rgba(77,141,255,.18)" points="0,18 66,14 133,15 199,16 266,13 333,19 399,15 466,22 533,30 600,34 600,48 0,48"></polygon>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px">
+        <span>12/11</span><span>12/14</span><span>12/15</span><span>12/16</span><span>12/17</span><span>12/18</span><span>12/21</span><span>12/22</span><span>12/23</span>
+      </div>
+      <div style="margin-top:8px;font-size:12px;line-height:1.7">
+        12/23 深沪北两融 <b>22142.77亿</b>（沪11652.05 / 深10418.26 / 北72.46），环比 <b class="down">-88.60亿</b>；沪深两市口径 <b>22070.31亿</b>。<br>
+        12/24 两融余额交易所尚未披露，图上末点为12/23实值，不补12/24虚数。
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    数据源：中证指数公司收盘、腾讯自选股行情表、新华财经/财联社/证券时报·数据宝、同花顺两融与DDE、东方财富概念资金。<br>
+    口径说明：涨停跌停全市场含ST常用口径66/31，财联社62/23、每经65/30并存；两融为T+1披露；多周期板块与30日轮动矩阵缺终端级历史序列，看板留框架不填假数。本页为盘后复盘可视化，不构成投资建议。
+  </div>
+</div>
+
+<script>
+const conceptUp=[["减速器",4.91],["电子身份证",3.61],["人形机器人",3.30],["工业母机",3.04],["自动化设备",3.00],["MLOps概念",2.90],["汽车零部件",2.68],["数字货币",2.64],["新型工业化",2.50],["华为汽车",2.41]];
+const conceptDown=[["赛马概念",-3.12],["海南自贸区",-2.42],["ST板块",-1.85],["油气开采及服务",-1.84],["乳业",-1.82],["PVDF概念",-1.79],["旅游及酒店",-1.75],["白酒",-1.74],["养鸡",-1.73],["厨卫电器",-1.68]];
+const industryUp=[["机械设备",2.42],["汽车",2.26],["计算机",1.61],["电子",1.11],["医药生物",0.52],["传媒",0.42],["通信",0.33],["轻工制造",0.13]];
+const industryDown=[["煤炭",-1.65],["综合",-1.48],["石油石化",-1.43],["商贸零售",-0.92],["农林牧渔",-0.80],["食品饮料",-0.74],["社会服务",-0.73],["建筑材料",-0.64]];
+function chip(name,v){const c=v>=0?'var(--up)':'var(--down)';const a=Math.min(0.32,Math.abs(v)/5 * 0.32);return `<span class="chip" style="background:color-mix(in srgb, ${c} ${a*100}%, transparent);border-color:${c}">${name} <b style="color:${c}">${v>0?'+':''}${v.toFixed(2)}%</b></span>`}
+function renderHeat(type){const up=type==='concept'?conceptUp:industryUp;const dn=type==='concept'?conceptDown:industryDown;document.getElementById('heatUp').innerHTML=up.map(x=>chip(x[0],x[1])).join('');document.getElementById('heatDown').innerHTML=dn.map(x=>chip(x[0],x[1])).join('')}
+renderHeat('concept');
+document.querySelectorAll('#heatSwitch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#heatSwitch button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderHeat(b.dataset.type)});
+
+const perfTodayUp=[["减速器",4.91],["电子身份证",3.61],["人形机器人",3.30],["工业母机",3.04],["自动化设备",3.00],["MLOps概念",2.90],["汽车零部件",2.68],["数字货币",2.64],["新型工业化",2.50],["华为汽车",2.41]];
+const perfTodayDown=[["赛马概念",-3.12],["海南自贸区",-2.42],["ST板块",-1.85],["油气开采及服务",-1.84],["乳业",-1.82],["PVDF概念",-1.79],["旅游及酒店",-1.75],["白酒",-1.74],["养鸡",-1.73],["厨卫电器",-1.68]];
+function renderPerf(p){const up=p==='today'?perfTodayUp:[];const dn=p==='today'?perfTodayDown:[];const boxU=document.getElementById('perfUp'),boxD=document.getElementById('perfDown');if(!up.length){boxU.innerHTML='<div style="font-size:11px;color:var(--muted);padding:8px">多周期历史序列需Wind/Choice导出，当前不填估算值</div>';boxD.innerHTML='<div style="font-size:11px;color:var(--muted);padding:8px">多周期历史序列需Wind/Choice导出，当前不填估算值</div>';return}boxU.innerHTML=up.map((x,i)=>`<div class="rank-item"><span>${i+1}. ${x[0]}</span><b class="up">+${x[1].toFixed(2)}%</b></div>`).join('');boxD.innerHTML=dn.map((x,i)=>`<div class="rank-item"><span>${i+1}. ${x[0]}</span><b class="down">${x[1].toFixed(2)}%</b></div>`).join('')}
+renderPerf('today');
+document.querySelectorAll('#perfSwitch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#perfSwitch button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPerf(b.dataset.p)});
+</script>
+</body>
+</html>
