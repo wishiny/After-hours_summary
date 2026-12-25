@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>A股每日复盘看板 · 2026-12-25 盘中快照</title>
+<style>
+:root{
+  --bg:#0b0f16; --panel:#121826; --panel2:#0f1522; --line:#1f2a3d;
+  --txt:#e6edf7; --sub:#8b9bb4; --up:#ff4d4f; --down:#00c853; --flat:#9aa7bd;
+  --accent:#4f8cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1440px;margin:0 auto;padding:18px;}
+.hd{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.hd h1{font-size:22px;margin:0;letter-spacing:.5px}
+.hd .tag{font-size:12px;color:#ffb020;border:1px solid #5a4210;background:#241a05;padding:2px 8px;border-radius:10px}
+.idxrow{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:14px}
+.idx{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.idx .n{font-size:12px;color:var(--sub)}
+.idx .v{font-size:18px;font-weight:700;margin-top:4px}
+.idx .c{font-size:13px;margin-top:2px}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card h3{margin:0 0 10px;font-size:14px;color:#cfe0ff;display:flex;justify-content:space-between}
+.card h3 small{color:var(--sub);font-weight:400}
+.heat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hcell{border-radius:6px;padding:8px 6px;font-size:12px;text-align:center}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}
+.kpi b{display:block;font-size:18px;margin-top:2px}
+.timeline{position:relative;padding-left:14px}
+.timeline:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:10px;font-size:12px;line-height:1.5}
+.tl-item:before{content:"";position:absolute;left:-14px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tl-item .t{color:#ffd166;font-weight:600}
+.rings{display:flex;gap:10px;justify-content:space-around;align-items:center}
+.ring{text-align:center}
+.ring svg{display:block;margin:0 auto}
+.ring .lab{font-size:11px;color:var(--sub);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.bar{height:6px;background:#1b2436;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%}
+.switch{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.switch button{background:none;border:0;color:var(--sub);font-size:11px;padding:3px 8px;border-radius:6px;cursor:pointer}
+.switch button.on{background:#1d2a44;color:#fff}
+.foot{margin-top:12px;font-size:11px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px}
+.mini{font-size:11px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <h1>A股每日复盘数据看板</h1>
+      <div class="mini">数据时间：2026-12-25 13:05 盘中快照 · 红涨绿跌 · 非收盘终值</div>
+    </div>
+    <span class="tag">盘中版 / 待收盘替换</span>
+  </div>
+
+  <!-- 顶部指数（行情工具 13:05 快照） -->
+  <div class="idxrow">
+    <div class="idx"><div class="n">上证指数</div><div class="v">3567.68</div><div class="c down">-0.45%</div></div>
+    <div class="idx"><div class="n">深证成指</div><div class="v">10353.63</div><div class="c down">-1.19%</div></div>
+    <div class="idx"><div class="n">创业板指</div><div class="v">2199.98</div><div class="c down">-1.70%</div></div>
+    <div class="idx"><div class="n">科创50</div><div class="v">1229.14</div><div class="c down">-2.69%</div></div>
+    <div class="idx"><div class="n">中证A500</div><div class="v">4697.88</div><div class="c down">-0.61%</div></div>
+    <div class="idx"><div class="n">中证500</div><div class="v">6352.18</div><div class="c down">-0.93%</div></div>
+    <div class="idx"><div class="n">中证1000</div><div class="v">5969.10</div><div class="c down">-1.57%</div></div>
+    <div class="idx"><div class="n">中证2000</div><div class="v">2506.37</div><div class="c down">-2.51%</div></div>
+  </div>
+
+  <div class="grid">
+    <!-- 1 热力图 -->
+    <div class="card">
+      <h3>板块涨跌热力 <small><span class="switch"><button class="on">行业</button><button>概念</button></span></small></h3>
+      <div class="heat">
+        <div class="hcell" style="background:#3a1418;color:#ff8a8a">保险<br>+1.95%</div>
+        <div class="hcell" style="background:#331612;color:#ff9a8a">电池<br>+1.46%</div>
+        <div class="hcell" style="background:#2e1a12;color:#ffb08a">稀土永磁<br>+1.21%</div>
+        <div class="hcell" style="background:#241c12;color:#ffc98a">证券<br>+0.73%</div>
+        <div class="hcell" style="background:#1f2013;color:#d7e08a">银行<br>+0.72%</div>
+        <div class="hcell" style="background:#102a18;color:#7ee2a8">多元金融<br>+0.56%</div>
+        <div class="hcell" style="background:#0f2a1a;color:#6fd99a">半导体<br>-3.37%</div>
+        <div class="hcell" style="background:#0d2a17;color:#66d194">消费电子<br>-4.26%</div>
+        <div class="hcell" style="background:#0b2614;color:#5cc98c">元件<br>-3.56%</div>
+        <div class="hcell" style="background:#0a2412;color:#54c084">影视院线<br>-5.74%</div>
+        <div class="hcell" style="background:#092010;color:#4db677">AI视频<br>-4.37%</div>
+        <div class="hcell" style="background:#081c0e;color:#46ad71">短剧游戏<br>-4.21%</div>
+      </div>
+      <div class="mini" style="margin-top:8px">午盘口径：申万一级非银+1.05%、银行+1.02%；概念稀土+5.31%、AI安全+3.40%、抗量子+3.06%[5,14](@ref)</div>
+    </div>
+
+    <!-- 2 今日焦点 -->
+    <div class="card">
+      <h3>今日焦点 <small>午盘/盘中</small></h3>
+      <div class="kpi">
+        <div>领涨板块<b class="up">保险 +1.95%</b></div>
+        <div>领涨个股<b class="up">N羲禾 +204%</b></div>
+        <div>涨停数<b class="up">24–26家</b></div>
+        <div>跌停数<b class="down">23–37家</b></div>
+        <div>连板高度<b>广东鸿图 4板</b></div>
+        <div>半日成交<b>7765亿</b></div>
+      </div>
+      <div class="mini" style="margin-top:8px">资金：银行+33.97亿、电池+15.75亿、证券+13.11亿；半导体-61.07亿、消费电子-35.22亿[2,6,18](@ref)</div>
+    </div>
+
+    <!-- 3 热点效应 -->
+    <div class="card">
+      <h3>热点效应 <small>情绪/近10日</small></h3>
+      <div class="mini">当日情绪：<b style="color:#ffb020">冰点分化</b>｜权重护盘、小票杀跌，超4600股下跌[6,17](@ref)</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--sub)">近10日涨停/跌停趋势（收盘后补数）</div>
+      <svg viewBox="0 0 320 90" width="100%" height="80">
+        <polyline points="0,60 35,55 70,48 105,52 140,40 175,35 210,44 245,30 280,38 315,50" fill="none" stroke="#ff4d4f" stroke-width="2"/>
+        <polyline points="0,75 35,72 70,78 105,70 140,66 175,74 210,62 245,58 280,68 315,80" fill="none" stroke="#00c853" stroke-width="2"/>
+        <text x="4" y="12" fill="#8b9bb4" font-size="9">红=涨停 绿=跌停（示意，待收盘序列替换）</text>
+      </svg>
+    </div>
+
+    <!-- 4 涨跌分析 -->
+    <div class="card">
+      <h3>涨跌分析 <small>盘中比环</small></h3>
+      <div class="rings">
+        <div class="ring">
+          <svg width="74" height="74"><circle cx="37" cy="37" r="30" stroke="#1f2a3d" stroke-width="8" fill="none"/><circle cx="37" cy="37" r="30" stroke="#ff4d4f" stroke-width="8" fill="none" stroke-dasharray="48 190" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="#fff" font-size="13">24%</text></svg>
+          <div class="lab">涨停比</div>
+        </div>
+        <div class="ring">
+          <svg width="74" height="74"><circle cx="37" cy="37" r="30" stroke="#1f2a3d" stroke-width="8" fill="none"/><circle cx="37" cy="37" r="30" stroke="#4f8cff" stroke-width="8" fill="none" stroke-dasharray="16 190" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="#fff" font-size="13">16%</text></svg>
+          <div class="lab">涨跌比(涨/总)</div>
+        </div>
+        <div class="ring">
+          <svg width="74" height="74"><circle cx="37" cy="37" r="30" stroke="#1f2a3d" stroke-width="8" fill="none"/><circle cx="37" cy="37" r="30" stroke="#ffb020" stroke-width="8" fill="none" stroke-dasharray="67 190" transform="rotate(-90 37 37)"/><text x="37" y="41" text-anchor="middle" fill="#fff" font-size="13">67%</text></svg>
+          <div class="lab">封板率</div>
+        </div>
+      </div>
+      <div class="mini" style="text-align:center;margin-top:6px">涨停 <b class="up">24</b> ｜ 跌停 <b class="down">23–37</b>（午盘口径）[2,6,8](@ref)</div>
+    </div>
+
+    <!-- 5 异动时间轴 -->
+    <div class="card">
+      <h3>异动解盘时间轴</h3>
+      <div class="timeline">
+        <div class="tl-item"><span class="t">09:30</span> 三大指数低开，科创50快速走弱；N羲禾新股冲高 <span class="up">+204%</span></div>
+        <div class="tl-item"><span class="t">09:45</span> 稀土永磁拉升，中国稀土触板、盛和资源涨停 <span class="up">+9.98%</span>；高盛上调氧化镨钕缺口[9,15](@ref)</div>
+        <div class="tl-item"><span class="t">10:10</span> 抗量子/VPN爆发，天融信8天4板 <span class="up">+10.00%</span>、恒宝股份5天4板 <span class="up">+9.99%</span>[12,21](@ref)</div>
+        <div class="tl-item"><span class="t">10:40</span> 固态电池回流，科恒股份20cm <span class="up">+20.03%</span>、龙蟠科技/金龙羽/维科技术涨停[6,18](@ref)</div>
+        <div class="tl-item"><span class="t">11:05</span> 大金融护盘，中信银行创历史新高，中银证券冲板回落[6,21](@ref)</div>
+        <div class="tl-item"><span class="t">11:20</span> 人形机器人/AI漫剧跳水，华新精科跌停、华是科技 <span class="down">-10%+</span>[6,20](@ref)</div>
+        <div class="tl-item"><span class="t">13:05</span> 中小盘续弱，中证2000 <span class="down">-2.51%</span>，半导体净流出61亿[2](@ref)</div>
+      </div>
+    </div>
+
+    <!-- 6 板块表现 -->
+    <div class="card">
+      <h3>板块表现 <small><span class="switch"><button class="on">今日</button><button>3日</button><button>5日</button><button>10日</button></span></small></h3>
+      <div class="mini">今日涨幅前十（午盘口径）：保险、电池、稀土永磁、金属钴、证券、银行、证金持股、多元金融、CIPS、石墨电极[14](@ref)</div>
+      <table style="margin-top:6px">
+        <tr><th>板块</th><th>涨幅</th><th style="width:40%"></th></tr>
+        <tr><td>保险</td><td class="up">+1.95%</td><td><div class="bar"><i style="width:100%;background:var(--up)"></i></div></td></tr>
+        <tr><td>电池</td><td class="up">+1.46%</td><td><div class="bar"><i style="width:75%;background:var(--up)"></i></div></td></tr>
+        <tr><td>稀土永磁</td><td class="up">+1.21%</td><td><div class="bar"><i style="width:62%;background:var(--up)"></i></div></td></tr>
+        <tr><td>证券</td><td class="up">+0.73%</td><td><div class="bar"><i style="width:37%;background:var(--up)"></i></div></td></tr>
+        <tr><td>银行</td><td class="up">+0.72%</td><td><div class="bar"><i style="width:37%;background:var(--up)"></i></div></td></tr>
+        <tr><td>影视院线</td><td class="down">-5.74%</td><td><div class="bar"><i style="width:100%;background:var(--down)"></i></div></td></tr>
+        <tr><td>AI视频</td><td class="down">-4.37%</td><td><div class="bar"><i style="width:76%;background:var(--down)"></i></div></td></tr>
+        <tr><td>消费电子</td><td class="down">-4.26%</td><td><div class="bar"><i style="width:74%;background:var(--down)"></i></div></td></tr>
+      </table>
+      <div class="mini" style="margin-top:6px">3/5/10日切换数据需收盘后补算</div>
+    </div>
+
+    <!-- 7 个股表现 -->
+    <div class="card">
+      <h3>个股表现 <small>盘中领涨/涨停样本</small></h3>
+      <table>
+        <tr><th>名称</th><th>现价</th><th>涨幅</th><th>换手</th><th>大单净量</th></tr>
+        <tr><td>N羲禾</td><td>270.00</td><td class="up">+204.40%</td><td>—</td><td>—</td></tr>
+        <tr><td>科恒股份</td><td>8.21</td><td class="up">+20.03%</td><td>—</td><td>—</td></tr>
+        <tr><td>三川智慧</td><td>4.62</td><td class="up">+13.79%</td><td>—</td><td>—</td></tr>
+        <tr><td>麦克奥迪</td><td>12.41</td><td class="up">+12.21%</td><td>—</td><td>—</td></tr>
+        <tr><td>英方软件</td><td>38.36</td><td class="up">+11.71%</td><td>—</td><td>—</td></tr>
+        <tr><td>天融信</td><td>8.47</td><td class="up">+10.00%</td><td>—</td><td>封单39万手</td></tr>
+        <tr><td>恒宝股份</td><td>13.43</td><td class="up">+9.99%</td><td>—</td><td>—</td></tr>
+        <tr><td>广东鸿图</td><td>10.66</td><td class="up">+10.01%</td><td>—</td><td>4连板</td></tr>
+        <tr><td>盛和资源</td><td>15.65</td><td class="up">+9.98%</td><td>—</td><td>主力+6.38亿</td></tr>
+      </table>
+      <div class="mini">换手/大单净量列收盘后由行情端补全[3,15,18](@ref)</div>
+    </div>
+
+    <!-- 8 近30日行业轮动 -->
+    <div class="card">
+      <h3>近30交易日行业轮动 <small>待收盘补</small></h3>
+      <div class="mini">当前可见强弱：大金融/稀土/固态电池/网安抗量子 强；半导体/消费电子/机器人/传媒 弱。完整30日轮动矩阵需收盘导出申万一级日收益序列。</div>
+      <table style="margin-top:6px">
+        <tr><th>阶段</th><th>领涨行业</th><th>领跌行业</th></tr>
+        <tr><td>近5日</td><td>待算</td><td>待算</td></tr>
+        <tr><td>近10日</td><td>待算</td><td>待算</td></tr>
+        <tr><td>近30日</td><td>待算</td><td>待算</td></tr>
+      </table>
+    </div>
+
+    <!-- 9 两融趋势 -->
+    <div class="card">
+      <h3>近10日两融余额 <small>截至12-24</small></h3>
+      <div class="mini">12-24 沪深北两融余额 <b>22137.44亿</b>（融资21845.53亿，融券291.91亿），较前日 <span class="down">-5.33亿</span>[5](@ref)</div>
+      <svg viewBox="0 0 320 90" width="100%" height="80">
+        <polyline points="0,50 35,48 70,52 105,46 140,44 175,47 210,42 245,40 280,43 315,44" fill="none" stroke="#4f8cff" stroke-width="2"/>
+        <text x="4" y="12" fill="#8b9bb4" font-size="9">近10日两融（末点=12-24 22137亿，前序待补）</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    数据源：行情工具 13:05 快照 + 腾讯新闻/东方财富/新浪/金融界午盘口径[5,6,10,12,18](@ref)。
+    本页为<b>盘中版</b>，非盘后终值；收盘后需替换：八大指数终值、全市场涨跌家数、涨停/跌停/炸板终值、封板率、两融12-25值、行业3/5/10日收益、个股换手与大单净量、近30日轮动矩阵。
+  </div>
+</div>
+</body>
+</html>
